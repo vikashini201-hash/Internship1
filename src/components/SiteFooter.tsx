@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import { site } from "@/lib/menu";
 
 export function SiteFooter() {
@@ -10,7 +11,10 @@ export function SiteFooter() {
           <Logo className="max-w-[180px]" />
           <p className="mt-4 font-display text-lg italic opacity-90">{site.tagline.join(" ")}</p>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10">
+          <InstallAppButton />
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <a href={site.phoneHref} className="tap flex min-w-0 items-center gap-3 rounded-2xl bg-card/12 px-4 py-4 ring-1 ring-white/20 backdrop-blur-sm">
             <Phone className="size-5 shrink-0" aria-hidden="true" />
             <span className="min-w-0 truncate text-base font-semibold tracking-wide">{site.phone}</span>
