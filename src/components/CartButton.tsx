@@ -1,7 +1,7 @@
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/components/CartProvider";
-import { cartCount, cartTotal } from "@/lib/cart";
+import { cartCount, cartTotal, orderWhatsAppLink } from "@/lib/cart";
 import { site } from "@/lib/menu";
 
 export function CartButton() {
@@ -62,6 +62,14 @@ export function CartButton() {
                 <span className="font-display text-2xl font-semibold text-foreground" data-testid="cart-total">₹{total}</span>
               </div>
               <p className="mt-1 text-right text-xs text-muted-foreground">{site.taxNote}</p>
+              <a
+                href={orderWhatsAppLink(lines, site.whatsappDigits)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tap mt-5 flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground shadow-card"
+              >
+                Buy · Send order on WhatsApp
+              </a>
               <button type="button" onClick={clear} className="mt-4 text-sm font-medium text-muted-foreground underline">
                 Clear cart
               </button>

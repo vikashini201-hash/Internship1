@@ -30,3 +30,12 @@ export function changeQty(lines: CartLine[], key: string, delta: number): CartLi
 export const removeLine = (lines: CartLine[], key: string) => lines.filter((l) => l.key !== key);
 export const cartTotal = (lines: CartLine[]) => lines.reduce((s, l) => s + l.unitPrice * l.qty, 0);
 export const cartCount = (lines: CartLine[]) => lines.reduce((s, l) => s + l.qty, 0);
+
+/** WhatsApp click-to-chat link carrying the cart as an order message. */
+export function orderWhatsAppLink(lines: CartLine[], phoneDigits: string): string {
+  const rows = lines.map(
+    (l, i) => `${i + 1}. ${l.name}${l.option ? ` (${l.option})` : ""} x ${l.qty} = ₹${l.unitPrice * l.qty}`,
+  );
+  const text = ["Hi Wonder Waffles, I would like to order:", ...rows, `Total: ₹${cartTotal(lines)}`].join("\n");
+  return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(text)}`;
+}

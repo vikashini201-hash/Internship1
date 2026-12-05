@@ -205,6 +205,7 @@ export const site = {
   tagline: ["Sweet..", "Rich..", "Satisfying.."],
   phone: "+91 83008 30201",
   phoneHref: "tel:+918300830201",
+  whatsappDigits: "918300830201",
   addressLines: ["131, South Car Street,", "Opp to Meenakshi Fan House,", "Sivakasi - 626 123."],
   taxNote: "* incl. of all taxes",
   vegNote: "100% Veg",
