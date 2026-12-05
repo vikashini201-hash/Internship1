@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Menu data and contact details live in src/lib/menu.ts; pages read from it. Why: one source for items, prices and the phone number.
+- Cart logic is pure functions in src/lib/cart.ts (tested in src/test/cart.test.ts); CartProvider keeps it in localStorage. Why: no backend; cart is per device.
+- Installable via public/manifest.webmanifest only, no service worker. Why: home-screen install without stale-cache risk.

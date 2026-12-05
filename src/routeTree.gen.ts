@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChillersRouteImport } from './routes/chillers'
+import { Route as MenuRouteImport } from './routes/menu'
+import { Route as MiniPancakesRouteImport } from './routes/mini-pancakes'
+import { Route as ThickShakesRouteImport } from './routes/thick-shakes'
+import { Route as ToppingsRouteImport } from './routes/toppings'
+import { Route as WafflesRouteImport } from './routes/waffles'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChillersRoute = ChillersRouteImport.update({
+  id: '/chillers',
+  path: '/chillers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiniPancakesRoute = MiniPancakesRouteImport.update({
+  id: '/mini-pancakes',
+  path: '/mini-pancakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThickShakesRoute = ThickShakesRouteImport.update({
+  id: '/thick-shakes',
+  path: '/thick-shakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToppingsRoute = ToppingsRouteImport.update({
+  id: '/toppings',
+  path: '/toppings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WafflesRoute = WafflesRouteImport.update({
+  id: '/waffles',
+  path: '/waffles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chillers': typeof ChillersRoute
+  '/menu': typeof MenuRoute
+  '/mini-pancakes': typeof MiniPancakesRoute
+  '/thick-shakes': typeof ThickShakesRoute
+  '/toppings': typeof ToppingsRoute
+  '/waffles': typeof WafflesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chillers': typeof ChillersRoute
+  '/menu': typeof MenuRoute
+  '/mini-pancakes': typeof MiniPancakesRoute
+  '/thick-shakes': typeof ThickShakesRoute
+  '/toppings': typeof ToppingsRoute
+  '/waffles': typeof WafflesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chillers': typeof ChillersRoute
+  '/menu': typeof MenuRoute
+  '/mini-pancakes': typeof MiniPancakesRoute
+  '/thick-shakes': typeof ThickShakesRoute
+  '/toppings': typeof ToppingsRoute
+  '/waffles': typeof WafflesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chillers'
+    | '/menu'
+    | '/mini-pancakes'
+    | '/thick-shakes'
+    | '/toppings'
+    | '/waffles'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/chillers'
+    | '/menu'
+    | '/mini-pancakes'
+    | '/thick-shakes'
+    | '/toppings'
+    | '/waffles'
+  id:
+    | '__root__'
+    | '/'
+    | '/chillers'
+    | '/menu'
+    | '/mini-pancakes'
+    | '/thick-shakes'
+    | '/toppings'
+    | '/waffles'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChillersRoute: typeof ChillersRoute
+  MenuRoute: typeof MenuRoute
+  MiniPancakesRoute: typeof MiniPancakesRoute
+  ThickShakesRoute: typeof ThickShakesRoute
+  ToppingsRoute: typeof ToppingsRoute
+  WafflesRoute: typeof WafflesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chillers': {
+      id: '/chillers'
+      path: '/chillers'
+      fullPath: '/chillers'
+      preLoaderRoute: typeof ChillersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mini-pancakes': {
+      id: '/mini-pancakes'
+      path: '/mini-pancakes'
+      fullPath: '/mini-pancakes'
+      preLoaderRoute: typeof MiniPancakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thick-shakes': {
+      id: '/thick-shakes'
+      path: '/thick-shakes'
+      fullPath: '/thick-shakes'
+      preLoaderRoute: typeof ThickShakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/toppings': {
+      id: '/toppings'
+      path: '/toppings'
+      fullPath: '/toppings'
+      preLoaderRoute: typeof ToppingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waffles': {
+      id: '/waffles'
+      path: '/waffles'
+      fullPath: '/waffles'
+      preLoaderRoute: typeof WafflesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChillersRoute: ChillersRoute,
+  MenuRoute: MenuRoute,
+  MiniPancakesRoute: MiniPancakesRoute,
+  ThickShakesRoute: ThickShakesRoute,
+  ToppingsRoute: ToppingsRoute,
+  WafflesRoute: WafflesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
